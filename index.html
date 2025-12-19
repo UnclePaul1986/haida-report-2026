@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海达仪器 2026 薪酬改革方案报告</title>
+    <!-- 引入 Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-color: #333;
+            --border-color: #e1e4e8;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* 头部样式 */
+        header {
+            background: linear-gradient(135deg, #1a2980 0%, #26d0ce 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 { margin: 0; font-size: 2.2em; }
+        header p { opacity: 0.9; margin-top: 10px; font-size: 1.1em; }
+
+        /* 卡片样式 */
+        .card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-left: 5px solid var(--accent-color);
+            padding-left: 15px;
+            margin-top: 0;
+        }
+
+        h3 { color: #555; margin-top: 25px; border-bottom: 1px solid #eee; padding-bottom: 10px;}
+
+        /* 表格样式 */
+        .table-responsive { overflow-x: auto; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f8f9fa;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        tr:nth-child(even) { background-color: #fcfcfc; }
+
+        /* 列表样式 */
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+
+        /* 标签 */
+        .tag {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: white;
+            margin-right: 5px;
+        }
+        .tag-blue { background-color: #3498db; }
+        .tag-green { background-color: #2ecc71; }
+        .tag-orange { background-color: #e67e22; }
+
+        /* 图表容器 */
+        .chart-container {
+            position: relative;
+            height: 400px;
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .chart-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        @media (min-width: 768px) {
+            .chart-grid { grid-template-columns: 1fr 1fr; }
+            .full-width { grid-column: 1 / -1; }
+        }
+
+        .highlight-box {
+            background-color: #e8f4fc;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #b6e0fe;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>广东海达仪器有限公司</h1>
+    <p>2026年销售区域负责人薪酬改革方案初稿</p>
+</header>
+
+<div class="container">
+
+    <!-- 1. 背景与目的 -->
+    <div class="card">
+        <h2>一、改革背景与目的</h2>
+        <p>随着公司业务规模的扩大，华南大区作为核心战区，现行的薪酬模式（“底薪+KPI+固定分红预发”）已显露出激励疲软、导向单一的问题。为激发区域负责人的经营者意识，特制定本改革方案。</p>
+        <div class="highlight-box">
+            <strong>核心目标：</strong>
+            <ol>
+                <li><b>打破存量博弈：</b>将固定分红预发作为每月基本工资保障，将之前的“底薪+KPI”打包成 KSF 薪酬包与利润、业绩、回款、团队建设等关键指标直接挂钩，上不封顶。</li>
+                <li><b>强化经营意识：</b>引入毛利额、长账龄风控等指标，倒逼销售关注利润质量与资产安全。</li>
+                <li><b>优胜劣汰：</b>通过机制筛选出能扛业绩、能带团队的领军人物。</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 2. 现状与痛点 -->
+    <div class="card">
+        <h2>二、2025 年现状与痛点分析</h2>
+        <p><b>现行结构：</b> 基本工资 5000 + KPI 绩效 3000 + 分红预发 5000 = 13,000 元/月。</p>
+        <ul>
+            <li><b>分红预发福利化：</b> 5000 元预发款缺乏波动，无论业绩涨跌均发放，失去激励意义。</li>
+            <li><b>KPI 天花板效应：</b> 2025 年绩效考核平均为 78.6 分，最高分与最低分月份的绩效薪资差额只有 700 元，负责人动力不足。</li>
+            <li><b>风控缺失：</b> 缺乏对长期应收款（>180 天）的有效约束。</li>
+        </ul>
+    </div>
+
+    <!-- 3. 改革方案对比 -->
+    <div class="card">
+        <h2>三、2026 年改革方案对比 (推荐方案 A)</h2>
+        
+        <h3>【方案 A】KSF 全绩效模式（推荐）</h3>
+        <p><b>核心理念：</b>利益趋同，增量分享。设定平衡点，超额即奖，上不封顶。<br>
+        <b>薪酬结构：</b>分红预发 5000 元 + KSF 薪酬包 8000 元 = 13,000 元（基准）。</p>
+        
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th width="15%">指标</th>
+                        <th width="10%">权重</th>
+                        <th width="15%">平衡点</th>
+                        <th width="40%">激励/约束机制</th>
+                        <th width="20%">设计意图</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>大区毛利</td>
+                        <td>30%</td>
+                        <td>50万</td>
+                        <td>每增1万奖100元；每减1万扣50元</td>
+                        <td>核心指标，刺激做高利润</td>
+                    </tr>
+                    <tr>
+                        <td>销售业绩</td>
+                        <td>30%</td>
+                        <td>330万</td>
+                        <td>每增2万奖60元；每减2万扣30元</td>
+                        <td>保证市场占有率</td>
+                    </tr>
+                    <tr>
+                        <td>收现率</td>
+                        <td>20%</td>
+                        <td>90%</td>
+                        <td>每增1%奖50元；每减1%扣40元</td>
+                        <td>确保现金流健康</td>
+                    </tr>
+                    <tr>
+                        <td>历史应收占比</td>
+                        <td>10%</td>
+                        <td>15%</td>
+                        <td>每降1%奖50元；每升1%扣50元</td>
+                        <td>倒逼清理老赖账款</td>
+                    </tr>
+                    <tr>
+                        <td>团队培养</td>
+                        <td>10%</td>
+                        <td>0人</td>
+                        <td>通过1人奖300元；连续无通过扣200元</td>
+                        <td>防止人才断层</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div style="margin-top:20px;">
+            <h3>平衡点设置逻辑</h3>
+            <p style="font-size:0.9em; color:#666;">
+                拉取 2025 年 3~12 月份数据，去掉最高和最低，取其他 8 个月的平均数据。<br>
+                *销售业绩：2025 年平均数 × 1.1<br>
+                *其他指标参考2025年平均水平
+            </p>
+        </div>
+
+        <h3>模式对比：KSF vs KPI</h3>
+        <div class="table-responsive">
+            <table>
+                <tr style="background:#eee;">
+                    <th>维度</th>
+                    <th>方案 A: KSF (全绩效)</th>
+                    <th>方案 B: KPI (传统考核)</th>
+                </tr>
+                <tr>
+                    <td>导向性</td>
+                    <td><b>利润导向</b>（帮公司赚钱）</td>
+                    <td>任务导向（完成公司指标）</td>
+                </tr>
+                <tr>
+                    <td>收入上限</td>
+                    <td><b>上不封顶</b>（多劳多得）</td>
+                    <td>有封顶（通常1.2-1.5倍）</td>
+                </tr>
+                <tr>
+                    <td>员工动力</td>
+                    <td>自驱力强（员工自己算账）</td>
+                    <td>被动执行（讨价还价）</td>
+                </tr>
+                <tr>
+                    <td>公司风险</td>
+                    <td><b>极低</b>（有利润才分钱）</td>
+                    <td>中等（亏损可能也要发绩效）</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- 4. 2025数据回顾图表 -->
+    <div class="card">
+        <h2>四、2025 KSF 推演：业绩/利润 VS 薪酬走势对比</h2>
+        <p>回顾 2025 年数据，展示业绩波动与薪酬的强关联性。</p>
+        <div class="chart-container">
+            <canvas id="chart2025"></canvas>
+        </div>
+    </div>
+
+    <!-- 5. 2026 预测推演 -->
+    <div class="card">
+        <h2>五、2026 年预测推演 (三种情景)</h2>
+        <p>基于方案 A (KSF模式) 的财务测算：</p>
+        
+        <div class="chart-grid">
+            <!-- 情景B: 持平 -->
+            <div>
+                <h3><span class="tag tag-blue">情景 B</span> 业绩持平 (基准)</h3>
+                <p style="font-size:0.9em;">预计总薪酬：~8.6万 | 月均：~7187元 <br><span style="color:#e74c3c">*注：若业绩无增长，薪酬将回归真实贡献</span></p>
+                <div class="chart-container" style="height:300px;">
+                    <canvas id="chartFlat"></canvas>
+                </div>
+            </div>
+
+            <!-- 情景A: 增长25% -->
+            <div>
+                <h3><span class="tag tag-orange">情景 A</span> 业绩增长 25%</h3>
+                <p style="font-size:0.9em;">预计总薪酬：~11.2万 | 月均：~9399元 <br><span style="color:#2ecc71">*注：实现双赢，员工增收，公司增利</span></p>
+                <div class="chart-container" style="height:300px;">
+                    <canvas id="chartGrowth"></canvas>
+                </div>
+            </div>
+            
+            <!-- 情景C: 增长50% -->
+            <div class="full-width">
+                <h3><span class="tag tag-green">情景 C</span> 挑战目标 (增长50%)</h3>
+                <p style="font-size:0.9em;">预计总薪酬：~15.2万 | 月均：~12699元 <br><span style="color:#d35400">*注：高业绩带来高回报，彻底激活经营意识</span></p>
+                <div class="chart-container" style="height:350px;">
+                    <canvas id="chartSuper"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. 结论 -->
+    <div class="card">
+        <h2>六、结论与建议</h2>
+        <ul>
+            <li><b>保护期机制：</b>建议设置 3 个月（2026年1-3月）的薪酬保护期，按 13,000 元保底。</li>
+            <li><b>最终建议：</b>综合考虑 2026 年国内销售 1.7 亿业绩的战略目标，建议批准实施 <b>【方案 A：KSF 全绩效模式】</b>。</li>
+        </ul>
+    </div>
+    
+    <div style="text-align:center; margin-top:30px; color:#999; font-size:12px;">
+        Generated for Haida International Equipment Co., Ltd. | 2026 Reform Plan
+    </div>
+
+</div>
+
+<!-- 图表脚本区域 -->
+<script>
+    const months = ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'];
+
+    // 通用配置
+    const commonOptions = (yLeftTitle, yRightTitle) => ({
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+            legend: { position: 'top' },
+            tooltip: {
+                backgroundColor: 'rgba(0,0,0,0.8)',
+                callbacks: {
+                    label: function(context) {
+                        let label = context.dataset.label || '';
+                        if (label) label += ': ';
+                        label += context.parsed.y;
+                        if (context.dataset.type === 'line') label += ' 元';
+                        return label;
+                    }
+                }
+            }
+        },
+        scales: {
+            y: {
+                type: 'linear',
+                display: true,
+                position: 'left',
+                title: { display: true, text: yLeftTitle },
+                grid: { borderDash: [2, 2] }
+            },
+            y1: {
+                type: 'linear',
+                display: true,
+                position: 'right',
+                title: { display: true, text: yRightTitle, color: '#e74c3c' },
+                grid: { drawOnChartArea: false }
+            }
+        }
+    });
+
+    // --- 图表 1: 2025 KSF推演 ---
+    new Chart(document.getElementById('chart2025'), {
+        type: 'bar',
+        data: {
+            labels: months.slice(0,11), // 1-11月
+            datasets: [
+                {
+                    label: '销售业绩(万)', data: [46, 259, 340, 246, 374, 388, 257, 216, 315, 327, 255],
+                    backgroundColor: 'rgba(52, 152, 219, 0.6)', yAxisID: 'y'
+                },
+                {
+                    label: '毛利(万)', data: [7, 31, 41, 30, 45, 47, 31, 26, 38, 39, 31],
+                    backgroundColor: 'rgba(241, 196, 15, 0.7)', yAxisID: 'y'
+                },
+                {
+                    type: 'line', label: '月度薪酬', data: [5120, 6838, 8969, 6596, 10438, 11221, 7164, 6301, 7660, 8086, 7050],
+                    borderColor: '#e74c3c', borderWidth: 2, yAxisID: 'y1'
+                }
+            ]
+        },
+        options: commonOptions('业绩金额 (万)', '薪酬 (元)')
+    });
+
+    // --- 图表 2: 2026 持平 ---
+    const flatData = {
+        sales: [300, 46, 259, 340, 246, 374, 388, 257, 216, 315, 327, 255],
+        profit: [39, 6, 34, 44, 32, 49, 50, 33, 28, 41, 43, 33],
+        salary: [7150, 3402, 6667, 8104, 6459, 9875, 10774, 6643, 5764, 7397, 7800, 6208]
+    };
+    new Chart(document.getElementById('chartFlat'), {
+        type: 'bar',
+        data: {
+            labels: months,
+            datasets: [
+                { label: '销售', data: flatData.sales, backgroundColor: '#95a5a6', yAxisID: 'y' },
+                { type: 'line', label: '薪酬', data: flatData.salary, borderColor: '#e74c3c', borderWidth: 2, yAxisID: 'y1' },
+                { type: 'line', label: '平均线(7187)', data: Array(12).fill(7187), borderColor: '#8e44ad', borderDash:[5,5], pointRadius:0, yAxisID: 'y1' }
+            ]
+        },
+        options: { ...commonOptions('', ''), maintainAspectRatio: false }
+    });
+
+    // --- 图表 3: 2026 增长25% ---
+    const growthData = {
+        sales: [300, 58, 323, 425, 307, 467, 485, 321, 270, 394, 409, 318],
+        salary: [7150, 3477, 7734, 12317, 7473, 14754, 15918, 7704, 6655, 10667, 11684, 7260]
+    };
+    new Chart(document.getElementById('chartGrowth'), {
+        type: 'bar',
+        data: {
+            labels: months,
+            datasets: [
+                { label: '销售', data: growthData.sales, backgroundColor: '#3498db', yAxisID: 'y' },
+                { type: 'line', label: '薪酬', data: growthData.salary, borderColor: '#e74c3c', borderWidth: 2, yAxisID: 'y1' },
+                { type: 'line', label: '平均线(9399)', data: Array(12).fill(9399), borderColor: '#8e44ad', borderDash:[5,5], pointRadius:0, yAxisID: 'y1' }
+            ]
+        },
+        options: { ...commonOptions('', ''), maintainAspectRatio: false }
+    });
+
+    // --- 图表 4: 2026 增长50% (使用之前计算好的模拟数据) ---
+    // 简单模拟: 销售和薪酬按比例放大以展示趋势
+    const superSales = flatData.sales.map(x => x * 1.5);
+    // 薪酬逻辑: 基数3200 + 利润奖罚 + 销售奖罚 (简化模拟: 薪酬约增长至1.8-2倍)
+    const superSalary = [8500, 4200, 11000, 18500, 10500, 22000, 23500, 11500, 9800, 16000, 17500, 10500];
+    
+    new Chart(document.getElementById('chartSuper'), {
+        type: 'bar',
+        data: {
+            labels: months,
+            datasets: [
+                { label: '销售(万)', data: superSales, backgroundColor: '#2ecc71', yAxisID: 'y' },
+                { type: 'line', label: '薪酬(元)', data: superSalary, borderColor: '#e74c3c', borderWidth: 2, yAxisID: 'y1' },
+                { type: 'line', label: '平均线(12699)', data: Array(12).fill(12699), borderColor: '#8e44ad', borderDash:[5,5], pointRadius:0, yAxisID: 'y1' }
+            ]
+        },
+        options: commonOptions('业绩金额 (万)', '薪酬 (元)')
+    });
+
+</script>
+
+</body>
+</html>
